@@ -1,93 +1,35 @@
-import React, { useEffect, useState } from 'react';
-import { useLocation } from 'react-router-dom';
-import { Link } from 'react-router-dom';
-import myImg from './images/No-Image-Placeholder.png';
+import PropTypes from 'prop-types';
+import { Link, useSearchParams } from 'react-router-dom';
+import { catalog, chartUrl, readSeries, useSeriesRequest } from './series';
+import Icon from './components/Icon';
+import placeholder from './images/No-Image-Placeholder.png';
+import PageTitle from './components/PageTitle';
 
-const FindSeries = () => {
-    const location = useLocation();
-    const params = new URLSearchParams(location.search);
-    const value = params.get('value');
+export default function FindSeries() {
+  const [params] = useSearchParams();
+  const title = params.get('value')?.trim();
+  return <>
+    <PageTitle label={title ? `Search results for “${title}”` : 'Search for a series'} />
+    {title ? <Results title={title} /> : <div className="notice"><h1>Search for a series</h1><p>Enter a TV series title in the search field above.</p></div>}
+  </>;
+}
 
-    const [sArr, setSArr] = useState([]);
-    const [isPending, setIsPending] = useState(true);
-    const [selectedRadio, setSelectedRadio] = useState('tmdb');
-
-    useEffect(() => {
-        const lambda = 'https://evnybizsck.execute-api.ap-south-1.amazonaws.com/prod?param1=search&param2='
-
-        fetch(lambda + value)
-            .then(response => response.json())
-            .then(data => {
-                setSArr(data);
-                setIsPending(false);
-                window.location.href = '#card-list-section';
-            })
-            .catch(error => {
-                console.log(error);
-                setIsPending(false);
-            });
-    }, [value]);
-
-    const handleRadioChange = (e) => {
-        setSelectedRadio(e.target.value); 
-    };
-    return (
-        <section id="card-list-section">
-            <div className="container text-center">
-                <div className="radios" id="radios">
-                    <div className="form-check form-check-inline">
-                        <input
-                            className="form-check-input"
-                            type="radio"
-                            name="inlineRadioOptions"
-                            id="tmdbRadio"
-                            value="tmdb"
-                            checked={selectedRadio === 'tmdb'} 
-                            onChange={handleRadioChange} 
-                        />
-                        <label className="form-check-label" htmlFor="tmdbRadio">
-                            TMDB
-                        </label>
-                    </div>
-                    <div className="form-check form-check-inline" title="IMDb API is not available yet!">
-                        <input
-                            className="form-check-input"
-                            type="radio"
-                            name="inlineRadioOptions"
-                            id="imdbRadio"
-                            value="imdb"
-                            checked={selectedRadio === 'imdb'} 
-                            onChange={handleRadioChange}
-                            disabled
-                        />
-                        <label className="form-check-label" htmlFor="imdbRadio">
-                            IMDb
-                        </label>
-                    </div>
-                </div>
-                <div className="row" id="the-card-list">
-                    {isPending ? (
-                        <p>Loading...</p>
-                    ) : (
-                        sArr.map((element) => (
-                            <div className="col-md-3 col-sm-6" key={element.id}>
-                                <Link to={"/chart?value=" + element.id + "&api=" + selectedRadio}>
-                                    <div className="mb-5 center-content">
-                                        <div className="card card-main">
-                                            {element.poster_path === null ? (<img src={myImg} className="card-img-top rounded" alt={`${element.original_name} Poster Unavailable`} />) :
-                                                (<img src={`https://image.tmdb.org/t/p/original${element.poster_path}`} className="card-img-top rounded" alt={`${element.original_name} Poster`} />)}
-                                            <h5 className="card-title">{element.original_name}</h5>
-                                            <p className="card-text">{element.overview}</p>
-                                        </div>
-                                    </div>
-                                </Link>
-                            </div>
-                        ))
-                    )}
-                </div>
-            </div>
-        </section>
-    );
-};
-
-export default FindSeries;
+function Results({ title }) {
+  const { data, loading, error, retry } = useSeriesRequest('search', title, readSeries);
+  return <section className="results">
+    <div className="eyebrow"><Icon name="search" size={15} /> Series search</div>
+    <h1>Results for “{title}”</h1>
+    {loading ? <p className="notice" role="status">Searching for series…</p> :
+      error ? <div className="notice" role="status"><p>Search is unavailable right now.</p><button className="button" onClick={retry}>Try again</button></div> :
+      data.length === 0 ? <div className="notice"><h2>No series found</h2><p>Try another title or a shorter search.</p></div> :
+      <><p className="muted">{data.length} {data.length === 1 ? 'series matches' : 'series match'} your search</p>
+        <div className="result-grid">{data.map(show => {
+          const series = catalog.find(entry => entry.id === show.id);
+          return <Link key={show.id} className="result-card" to={chartUrl(show)} state={{ series: { ...series, ...show } }}>
+            <img src={show.poster_path ? 'https://image.tmdb.org/t/p/w342' + show.poster_path : placeholder} onError={event => { event.currentTarget.onerror = null; event.currentTarget.src = placeholder; }} alt="" loading="lazy" />
+            <div><span className="meta">{show.first_air_date?.slice(0, 4) || 'Year unavailable'}</span><h3>{show.name || show.original_name}</h3>{show.overview && <p>{show.overview}</p>}</div>
+          </Link>;
+        })}</div></>}
+  </section>;
+}
+Results.propTypes = { title: PropTypes.string.isRequired };

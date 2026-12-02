@@ -1,0 +1,59 @@
+[
+  {
+    "id": 95396,
+    "name": "Severance",
+    "first_air_date": "2022-02-17",
+    "overview": "Mark leads a team of office workers whose memories have been surgically divided between their work and personal lives. When a mysterious colleague appears outside of work, it begins a journey to discover the truth about their jobs.",
+    "backdrop_path": "/ixgFmf1X59PUZam2qbAfskx2gQr.jpg",
+    "poster_path": "/pPHpeI2X1qEd1CS1SeyrdhZ4qnT.jpg",
+    "genre_ids": [
+      18,
+      9648,
+      10765
+    ],
+    "vote_average": 8.385,
+    "still": "/stills/severance.jpg"
+  },
+  {
+    "id": 1396,
+    "name": "Breaking Bad",
+    "first_air_date": "2008-01-20",
+    "overview": "Walter White, a New Mexico chemistry teacher, is diagnosed with Stage III cancer and given a prognosis of only two years left to live. He becomes filled with a sense of fearlessness and an unrelenting desire to secure his family's financial future at any cost as he enters the dangerous world of drugs and crime.",
+    "backdrop_path": "/tsRy63Mu5cu8etL1X7ZLyf7UP1M.jpg",
+    "poster_path": "/anFx9aTOOYqgS3v7x3R84Kz67ly.jpg",
+    "genre_ids": [
+      18,
+      80
+    ],
+    "vote_average": 8.96,
+    "still": "/stills/breaking-bad.jpg"
+  },
+  {
+    "id": 136315,
+    "name": "The Bear",
+    "first_air_date": "2022-06-23",
+    "overview": "Carmy, a young fine-dining chef, comes home to Chicago to run his family sandwich shop. As he fights to transform the shop and himself, he works alongside a rough-around-the-edges crew that ultimately reveal themselves as his chosen family.",
+    "backdrop_path": "/aJtG4txtmiRHwAAqENQHZvBs6kY.jpg",
+    "poster_path": "/eKfVzzEazSIjJMrw9ADa2x8ksLz.jpg",
+    "genre_ids": [
+      18,
+      35
+    ],
+    "vote_average": 8.152,
+    "still": "/stills/the-bear.jpg"
+  },
+  {
+    "id": 76331,
+    "name": "Succession",
+    "first_air_date": "2018-06-03",
+    "overview": "Follow the lives of the Roy family as they contemplate their future once their aging father begins to step back from the media and entertainment conglomerate they control.",
+    "backdrop_path": "/d87JXX3DLkRJMfm5StCmmnmhHuX.jpg",
+    "poster_path": "/z0XiwdrCQ9yVIr4O0pxzaAYRxdW.jpg",
+    "genre_ids": [
+      18,
+      35
+    ],
+    "vote_average": 8.309,
+    "still": "/stills/succession.jpg"
+  }
+]
